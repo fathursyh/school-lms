@@ -6,9 +6,7 @@ import { SidebarInset, SidebarProvider, SidebarTrigger } from '~/components/ui/s
 import {
   BookOpen,
   CalendarClock,
-  ClipboardCheck,
   FileText,
-  GraduationCap,
   LayoutDashboard,
   Megaphone,
   School,
@@ -52,12 +50,24 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
           },
           {
             title: 'Classes',
-            url: 'home',
+            url: 'administrators.classes.index',
             icon: School,
             items: [
-              { title: 'All Classes', url: 'home' },
-              { title: 'Class Students', url: 'home' },
-              { title: 'Class Subjects', url: 'home' },
+              {
+                title: 'All Classes',
+                url: 'administrators.classes.index',
+                isActive: getActiveState('administrators.classes.index', url),
+              },
+              {
+                title: 'Class Students',
+                url: 'administrators.class_students.index',
+                isActive: getActiveState('administrators.class_students.index', url),
+              },
+              {
+                title: 'Class Subjects',
+                url: 'administrators.class_subjects.index',
+                isActive: getActiveState('administrators.class_subjects.index', url),
+              },
             ],
           },
           {
@@ -65,25 +75,6 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
             url: 'administrators.subjects.index',
             icon: BookOpen,
             isActive: getActiveState('administrators.subjects.index', url),
-          },
-          {
-            title: 'Learning',
-            url: 'home',
-            icon: GraduationCap,
-            items: [
-              { title: 'Materials', url: 'home' },
-              { title: 'Assignments', url: 'home' },
-              { title: 'Submissions', url: 'home' },
-            ],
-          },
-          {
-            title: 'Attendance',
-            url: 'home',
-            icon: ClipboardCheck,
-            items: [
-              { title: 'Sessions', url: 'home' },
-              { title: 'Records', url: 'home' },
-            ],
           },
         ],
       },

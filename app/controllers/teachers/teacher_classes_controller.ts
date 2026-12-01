@@ -1,10 +1,12 @@
 import AcademicYear from '#models/academic_year'
 import Assignment from '#models/assignment'
+import AttendanceSession from '#models/attendance_session'
 import ClassSubject from '#models/class_subject'
 import Material from '#models/material'
 import Submission from '#models/submission'
 import AcademicYearTransformer from '#transformers/academic_year_transformer'
 import AssignmentTransformer from '#transformers/assignment_transformer'
+import AttendanceSessionTransformer from '#transformers/attendance_session_transformer'
 import ClassSubjectTransformer from '#transformers/class_subject_transformer'
 import MaterialTransformer from '#transformers/material_transformer'
 import SubmissionTransformer from '#transformers/submission_transformer'
@@ -72,7 +74,7 @@ export default class TeacherClassesController {
       })
       .firstOrFail()
 
-    const [materials, assignments, submissions] = await Promise.all([
+    const [materials, assignments, submissions, attendanceSessions] = await Promise.all([
       Material.query().where('class_subject_id', classSubject.id).orderBy('created_at', 'desc'),
       Assignment.query()
         .where('class_subject_id', classSubject.id)
@@ -83,6 +85,10 @@ export default class TeacherClassesController {
         .preload('student')
         .preload('assignment')
         .orderBy('created_at', 'desc'),
+      AttendanceSession.query()
+        .where('class_subject_id', classSubject.id)
+        .preload('records')
+        .orderBy('meeting_number', 'asc'),
     ])
 
     return inertia.render('_protected/teachers/classes/show', {
@@ -91,6 +97,7 @@ export default class TeacherClassesController {
       materials: MaterialTransformer.transform(materials),
       assignments: AssignmentTransformer.transform(assignments),
       submissions: SubmissionTransformer.transform(submissions),
+      attendanceSessions: AttendanceSessionTransformer.transform(attendanceSessions),
       initialTab,
       initialAssignmentId,
     })

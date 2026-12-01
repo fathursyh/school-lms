@@ -4,8 +4,12 @@ import AuthRoutes from './routes/auth/auth_routes.ts'
 import { middleware } from './kernel.ts'
 import AdminExtracurricularsRoutes from './routes/extracurriculars/admin_extracurriculars_routes.ts'
 import StudentsGeneralRoutes from './routes/students_general_routes.ts'
+import StudentAssignmentsRoutes from './routes/students/student_assignments_routes.ts'
+import StudentAttendanceRoutes from './routes/students/student_attendance_routes.ts'
+import StudentClassesRoutes from './routes/students/student_classes_routes.ts'
 import TeachersGeneralRoutes from './routes/teachers_general_routes.ts'
 import TeacherAssignmentsRoutes from './routes/teachers/teacher_assignments_routes.ts'
+import TeacherAttendanceRoutes from './routes/teachers/teacher_attendance_routes.ts'
 import TeacherClassesRoutes from './routes/teachers/teacher_classes_routes.ts'
 import TeacherMaterialsRoutes from './routes/teachers/teacher_materials_routes.ts'
 import TeacherSubmissionsRoutes from './routes/teachers/teacher_submissions_routes.ts'
@@ -33,6 +37,9 @@ router
 router
   .group(() => {
     StudentsGeneralRoutes()
+    StudentClassesRoutes()
+    StudentAssignmentsRoutes()
+    StudentAttendanceRoutes()
   })
   .prefix('students')
   .as('students')
@@ -46,6 +53,7 @@ router
     TeacherClassesRoutes()
     TeacherMaterialsRoutes()
     TeacherAssignmentsRoutes()
+    TeacherAttendanceRoutes()
     TeacherSubmissionsRoutes()
   })
   .prefix('teachers')

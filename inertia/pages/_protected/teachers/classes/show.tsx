@@ -9,6 +9,7 @@ import {
   ArrowUpDown,
   Award,
   BookOpen,
+  ClipboardCheck,
   ClipboardList,
   ExternalLink,
   FileCheck,
@@ -21,6 +22,7 @@ import {
 import React from 'react'
 import { urlFor } from '~/client'
 import { DataTable } from '~/components/shared/data_table'
+import ClassAttendanceTab from '~/components/teacher/class_attendance_tab'
 import { Badge } from '~/components/ui/badge'
 import { Button, buttonVariants } from '~/components/ui/button'
 import {
@@ -58,6 +60,7 @@ interface TeacherClassShowPageProps {
   materials: Data.Material[]
   assignments: Data.Assignment[]
   submissions: Data.Submission[]
+  attendanceSessions: Data.AttendanceSession[]
   initialTab: string
   initialAssignmentId: string | null
 }
@@ -88,10 +91,11 @@ export default function TeacherClassShowPage({
   materials,
   assignments,
   submissions,
+  attendanceSessions,
   initialTab,
   initialAssignmentId,
 }: TeacherClassShowPageProps) {
-  const validTabs = ['materials', 'assignments', 'submissions', 'students']
+  const validTabs = ['materials', 'assignments', 'submissions', 'attendance', 'students']
   const [activeTab, setActiveTab] = React.useState(
     validTabs.includes(initialTab) ? initialTab : 'materials'
   )
@@ -488,6 +492,10 @@ export default function TeacherClassShowPage({
                 </Badge>
               )}
             </TabsTrigger>
+            <TabsTrigger value="attendance" className="gap-1.5">
+              <ClipboardCheck className="size-4" />
+              Attendance ({attendanceSessions.length})
+            </TabsTrigger>
             <TabsTrigger value="students" className="gap-1.5">
               <Users className="size-4" />
               Students ({students.length})
@@ -548,6 +556,14 @@ export default function TeacherClassShowPage({
                   </Select>
                 </div>
               }
+            />
+          </TabsContent>
+
+          <TabsContent value="attendance">
+            <ClassAttendanceTab
+              classSubjectId={classSubject.id}
+              students={students}
+              sessions={attendanceSessions}
             />
           </TabsContent>
 

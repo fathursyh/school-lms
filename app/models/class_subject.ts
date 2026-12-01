@@ -1,5 +1,6 @@
 import { ClassSubjectSchema } from '#database/schema'
 import Assignment from '#models/assignment'
+import AttendanceSession from '#models/attendance_session'
 import SchoolClass from '#models/class'
 import Material from '#models/material'
 import Subject from '#models/subject'
@@ -28,6 +29,9 @@ export default class ClassSubject extends compose(ClassSubjectSchema, SoftDelete
 
   @hasMany(() => Assignment, { foreignKey: 'classSubjectId' })
   declare assignments: HasMany<typeof Assignment>
+
+  @hasMany(() => AttendanceSession, { foreignKey: 'classSubjectId' })
+  declare attendanceSessions: HasMany<typeof AttendanceSession>
 
   @beforeCreate()
   static assignUlid(model: ClassSubject) {

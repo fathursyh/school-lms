@@ -20,6 +20,7 @@ import AdminUsersRoutes from './routes/users/admin_users_routes.ts'
 import AdminClassesRoutes from './routes/classes/admin_classes_routes.ts'
 import AdminClassStudentsRoutes from './routes/classes/admin_class_students_routes.ts'
 import AdminClassSubjectsRoutes from './routes/classes/admin_class_subjects_routes.ts'
+import AdminReportsRoutes from './routes/reports/admin_reports_routes.ts'
 
 router.on('/').renderInertia('home', {}).as('home')
 
@@ -71,6 +72,7 @@ router
     AdminClassStudentsRoutes()
     AdminClassSubjectsRoutes()
     AdminSubjectsRoutes()
+    AdminReportsRoutes()
     AdminExtracurricularsRoutes()
   })
   .prefix('administrators')

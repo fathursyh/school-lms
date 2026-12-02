@@ -130,8 +130,9 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
         items: [
           {
             title: 'Reports & Grades',
-            url: 'home',
+            url: 'administrators.reports.index',
             icon: FileText,
+            isActive: getActiveState('administrators.reports.index', url),
           },
           {
             title: 'Settings',

@@ -21,11 +21,13 @@ import AdminClassesRoutes from './routes/classes/admin_classes_routes.ts'
 import AdminClassStudentsRoutes from './routes/classes/admin_class_students_routes.ts'
 import AdminClassSubjectsRoutes from './routes/classes/admin_class_subjects_routes.ts'
 import AdminReportsRoutes from './routes/reports/admin_reports_routes.ts'
+import AccountRoutes from './routes/account/account_routes.ts'
 
 router.on('/').renderInertia('home', {}).as('home')
 
 // AUTH
 AuthRoutes()
+AccountRoutes()
 
 // PUBLIC
 router

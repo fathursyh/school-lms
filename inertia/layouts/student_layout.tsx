@@ -1,7 +1,7 @@
 import React, { type ReactNode } from 'react'
 import { usePage } from '@inertiajs/react'
 import { BookOpen, ClipboardCheck, ClipboardList, LayoutDashboard } from 'lucide-react'
-import { AppSidebar, type NavMenuGroup } from '~/components/app-sidebar'
+import { AppSidebar, type NavMenuGroup } from '~/components/app_sidebar'
 import FlashToasts from '~/components/shared/flash_toasts'
 import PageBreadcrumbs from '~/components/shared/page_breadcrumbs'
 import { Separator } from '~/components/ui/separator'

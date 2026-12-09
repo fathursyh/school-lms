@@ -1,25 +1,30 @@
-import React from "react";
-import { NavMenuGroup } from "../app-sidebar";
-import { urlFor } from "~/client";
-import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "../ui/breadcrumb";
-import { Link } from "lucide-react";
+import React from 'react'
+import { type NavMenuGroup } from '../app_sidebar'
+import { urlFor } from '~/client'
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from '../ui/breadcrumb'
+import { Link } from 'lucide-react'
 
-export default function PageBreadcrumbs({ url, menus }: { url: string, menus: NavMenuGroup[] }) {
+export default function PageBreadcrumbs({ url, menus }: { url: string; menus: NavMenuGroup[] }) {
   const breadcrumbsData = React.useMemo(() => {
     const pathname = url.split('?')[0]
     const formatSegment = (segment: string) =>
-      segment
-        .replace(/[-_]/g, ' ')
-        .replace(/\b\w/g, (c) => c.toUpperCase())
+      segment.replace(/[-_]/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
 
-    const appendExtraSegments = (
-      basePath: string,
-      crumbs: { label: string; href?: string }[]
-    ) => {
+    const appendExtraSegments = (basePath: string, crumbs: { label: string; href?: string }[]) => {
       if (pathname === basePath || !pathname.startsWith(basePath + '/')) {
         return crumbs
       }
-      const rest = pathname.slice(basePath.length + 1).split('/').filter(Boolean)
+      const rest = pathname
+        .slice(basePath.length + 1)
+        .split('/')
+        .filter(Boolean)
       let currentPath = basePath
       for (const segment of rest) {
         currentPath += `/${segment}`
@@ -52,7 +57,10 @@ export default function PageBreadcrumbs({ url, menus }: { url: string, menus: Na
       }
     }
 
-    const segments = pathname.split('/').filter(Boolean).filter((s) => s !== 'administrators')
+    const segments = pathname
+      .split('/')
+      .filter(Boolean)
+      .filter((s) => s !== 'administrators')
     let currentPath = '/administrators'
     return segments.map((segment) => {
       currentPath += `/${segment}`

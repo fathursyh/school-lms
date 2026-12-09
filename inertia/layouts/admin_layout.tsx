@@ -1,5 +1,5 @@
 import React, { type ReactNode } from 'react'
-import { AppSidebar, type NavMenuGroup } from '~/components/app-sidebar'
+import { AppSidebar, type NavMenuGroup } from '~/components/app_sidebar'
 import FlashToasts from '~/components/shared/flash_toasts'
 import { Separator } from '~/components/ui/separator'
 import { SidebarInset, SidebarProvider, SidebarTrigger } from '~/components/ui/sidebar'
